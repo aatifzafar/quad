@@ -4,11 +4,13 @@ import type {
   InvestigateRequest,
 } from '../../shared/types';
 
+const API_BASE = (import.meta.env.VITE_API_BASE_URL || '').replace(/\/$/, '');
+
 export async function streamInvestigation(
   payload: InvestigateRequest,
   onTimeline: (timeline: AgentTimelineItem[]) => void
 ): Promise<ConsolidatedReport> {
-  const response = await fetch('/api/investigate/stream', {
+  const response = await fetch(`${API_BASE}/api/investigate/stream`, {
     method: 'POST',
     headers: { 'Content-Type': 'application/json' },
     body: JSON.stringify(payload),
