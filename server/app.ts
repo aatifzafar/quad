@@ -35,6 +35,8 @@ export function createApp() {
 
   app.get('/api/health', (_req, res) => {
     res.json({
+      status: 'ok',
+      gemini: Boolean(process.env.GEMINI_API_KEY),
       ok: true,
       service: 'operation-zero',
       geminiConfigured: isGeminiConfigured(),
@@ -88,7 +90,7 @@ export function createApp() {
 
   if (fs.existsSync(distDir)) {
     app.use(express.static(distDir));
-    app.get('*', (_req, res) => {
+    app.get(/^(?!\/api).*/, (_req, res) => {
       res.sendFile(path.join(distDir, 'index.html'));
     });
   }

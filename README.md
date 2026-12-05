@@ -80,8 +80,19 @@ npm test
 - **Simulated Cases**: The three preloaded demonstration cases (`CASE 001`–`003`) use simulated intelligence and are clearly labeled as such.
 - **Deterministic Fallback**: When `GEMINI_API_KEY` is not configured, screenshot OCR relies on deterministic metadata/text fallback rather than Gemini Vision.
 
-## Deployment Instructions (Google Cloud Run / Node Hosting)
+## Live Demo & Health Check
 
-1. Build the frontend bundle: `npm run build`
-2. Set `GEMINI_API_KEY` and `PORT=8080` in your hosting environment.
-3. Start the server with `npm start` (`tsx server/index.ts`), which serves both `/api/*` and the compiled `dist/` frontend.
+- **Live Demo**: Deploy via the Cloud Run command below and paste your resulting `https://operation-zero-*.a.run.app` URL here.
+- **Health Check**: `GET /api/health` returns `{"status":"ok","gemini":true|false,...}` to verify backend and Gemini API key readiness.
+
+## Deployment Instructions (Google Cloud Run)
+
+Deploy both the Vite React frontend and Express backend together as a single containerized service:
+
+```bash
+gcloud run deploy operation-zero \
+  --source . \
+  --region asia-south1 \
+  --allow-unauthenticated \
+  --set-env-vars GEMINI_API_KEY=<key>
+```
